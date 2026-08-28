@@ -38,7 +38,7 @@ def check_lowercase(password):
 
 def calculate_score(number_found, special_found, uppercase_found, lowercase_found, length_score):
 
-    score = 0 
+    score = 0
 
     if number_found:
         score += 1
@@ -48,10 +48,11 @@ def calculate_score(number_found, special_found, uppercase_found, lowercase_foun
         score += 1
     if lowercase_found:
         score += 1
-    
+
     score += length_score
 
     return score
+
 
 def calculate_length_score(password):
     if len(password) < 8:
@@ -62,6 +63,7 @@ def calculate_length_score(password):
         return 2
     else:
         return 3
+
 
 def get_strength(score):
     if score <= 1:
@@ -74,7 +76,8 @@ def get_strength(score):
         return "Strong"
     else:
         return "Very Strong"
-    
+
+
 def get_feedback(number_found, special_found, uppercase_found, lowercase_found, length_score):
 
     feedback = []
@@ -99,13 +102,14 @@ def get_feedback(number_found, special_found, uppercase_found, lowercase_found, 
 
     return feedback
 
+
 def analyze_password(password):
 
     number_found = check_number(password)
-    special_found = check_special(password) 
+    special_found = check_special(password)
     uppercase_found = check_uppercase(password)
     lowercase_found = check_lowercase(password)
-    length_score = calculate_length_score(password) 
+    length_score = calculate_length_score(password)
 
     score = calculate_score(
         number_found,
@@ -134,25 +138,20 @@ def analyze_password(password):
         "score": score,
         "strength": strength,
         "feedback": feedback,
-
-    "checks" : [
-        ("Password contains a number", "number_found"),
-        ("Password contains a special character", "special_found"),
-        ("Password contains an uppercase letter", "uppercase_found"),
-        ("Password contains a lowercase letter", "lowercase_found")
-                    ]
-        
+        "checks": [
+            ("Password contains a number", number_found),
+            ("Password contains a special character", special_found),
+            ("Password contains an uppercase letter", uppercase_found),
+            ("Password contains a lowercase letter", lowercase_found)
+        ]
     }
-    
 
-         
 
 while True:
-   
+
     password = input("Enter your password: ")
 
     result = analyze_password(password)
-
 
     print("\nPassword Analysis")
     print("-----------------")
@@ -165,9 +164,7 @@ while True:
             print(f"✗ {message}")
 
     print(f"✓ Password length score: {result['length_score']}/3")
-        
     print(f"Password score: {result['score']}/7")
-
     print(f"Password strength: {result['strength']}")
 
     if result['feedback']:
@@ -176,7 +173,7 @@ while True:
             print(f" - {suggestion}")
     else:
         print("\nNo suggestions. Excellent password!")
-   
+
     again = input("\nCheck another password? (yes/no): ")
 
     if again == "no":
